@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Puzzle – Page 2</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  min-height:100vh;
+  background:#f0f0f0;
+  font-family:Arial;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding-top:30px;
+}
+
+.grid{
+  width:900px;
+  height:600px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:repeat(2,1fr);
+  gap:6px;
+}
+
+.piece{
+  background-size:300% 200%;
+  background-repeat:no-repeat;
+  border-radius:8px;
+  cursor:pointer;
+  transition:transform .3s;
+}
+
+.p1{background-position:0% 0%}
+.p2{background-position:50% 0%}
+.p3{background-position:100% 0%}
+.p4{background-position:0% 100%}
+.p5{background-position:50% 100%}
+.p6{background-position:100% 100%}
+</style>
+</head>
+
+<body>
+
+<div class="grid">
+  <div class="piece p1"></div>
+  <div class="piece p2"></div>
+  <div class="piece p3"></div>
+  <div class="piece p4"></div>
+  <div class="piece p5"></div>
+  <div class="piece p6"></div>
+</div>
+
+<script>
+const image = "image.02.jpg";
+const pieces = document.querySelectorAll(".piece");
+
+function loadPuzzle(){
+  pieces.forEach(p=>{
+    p.style.backgroundImage = `url("${image}")`;
+    const angle = [0,90,180,270][Math.floor(Math.random()*4)];
+    p.dataset.rot = angle;
+    p.style.transform = `rotate(${angle}deg)`;
+  });
+}
+
+pieces.forEach(p=>{
+  p.addEventListener("click", ()=>{
+    const angle = (parseInt(p.dataset.rot)+90)%360;
+    p.dataset.rot = angle;
+    p.style.transform = `rotate(${angle}deg)`;
+  });
+});
+
+loadPuzzle();
+</script>
+
+</body>
+</html>

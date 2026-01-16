@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puzzle - Page 3</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  min-height:100vh;
+  background:#dfe6e9;
+  font-family:Arial;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding-top:30px;
+}
+
+.grid{
+  width:900px;
+  height:600px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:repeat(2,1fr);
+  gap:6px;
+}
+
+.piece{
+  background-size:300% 200%;
+  background-repeat:no-repeat;
+  border-radius:8px;
+  cursor:pointer;
+  transition:transform .3s;
+}
+
+.p1{background-position:0% 0%}
+.p2{background-position:50% 0%}
+.p3{background-position:100% 0%}
+.p4{background-position:0% 100%}
+.p5{background-position:50% 100%}
+.p6{background-position:100% 100%}
+
+#winimg{
+  margin-top:30px;
+  width:900px;
+  display:none;
+  border-radius:12px;
+}
+
+#nextbtn{
+  margin-top:20px;
+  padding:12px 26px;
+  font-size:20px;
+  border:none;
+  border-radius:8px;
+  background:#ff7675;
+  color:#fff;
+  cursor:pointer;
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="grid">
+  <div class="piece p1"></div>
+  <div class="piece p2"></div>
+  <div class="piece p3"></div>
+  <div class="piece p4"></div>
+  <div class="piece p5"></div>
+  <div class="piece p6"></div>
+</div>
+
+<img id="winimg">
+<button id="nextbtn" onclick="location.href='index.html'">Revenir au niveau 1 🔁</button>
+
+<script>
+const images = ["image03.jpg"];
+let index = 0;
+
+const pieces = document.querySelectorAll(".piece");
+const winimg = document.getElementById("winimg");
+const nextbtn = document.getElementById("nextbtn");
+
+function loadPuzzle(){
+  winimg.style.display = "none";
+  nextbtn.style.display = "none";
+
+  pieces.forEach(p=>{
+    p.style.backgroundImage = `url("${images[index]}")`;
+    let angle = [0,90,180,270][Math.floor(Math.random()*4)];
+    p.dataset.rot = angle;
+    p.style.transform = `rotate(${angle}deg)`;
+  });
+
+  winimg.src = images[index];
+}
+
+pieces.forEach(p=>{
+  p.addEventListener("click", ()=>{
+    let angle = (parseInt(p.dataset.rot) + 90) % 360;
+    p.dataset.rot = angle;
+    p.style.transform = `rotate(${angle}deg)`;
+    checkWin();
+  });
+});
+
+function checkWin(){
+  const win = [...pieces].every(p => parseInt(p.dataset.rot) === 0);
+  if(win){
+    winimg.style.display = "block";
+    nextbtn.style.display = "inline-block";
+  }
+}
+
+loadPuzzle();
+</script>
+
+</body>
+</html>
